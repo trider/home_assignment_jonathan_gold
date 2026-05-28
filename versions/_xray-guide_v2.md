@@ -191,3 +191,5 @@ Possible causes include:
 Because unsupported Xray versions silently ignore the configuration flag, organizations should validate feature behavior during implementation to avoid false assumptions about pipeline protection.
 
 [^1]: AI Response on updated prompt: Good catch — the original structure implied enforce_critical_block was the primary feature flag. Here’s the corrected version with block_on_critical_cve as the main configuration section and enforce_critical_block nested beneath it.
+
+[V2](versions/_xray-guide_v1.md)
