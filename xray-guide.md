@@ -1,3 +1,161 @@
+# V3 Configuring Critical CVE Build Blocking in JFrog Xray [^14][^15]
+
+JFrog Xray supports a configuration option that automatically fails a build when critical vulnerabilities are detected during a scan.
+
+The feature is configured using the `block_on_critical_cve` section in the YAML configuration.
+
+## Requirements
+
+Before enabling this feature, ensure the following requirements are met:
+
+- JFrog Xray version 3.85 or later
+- Authenticated JFrog CLI session
+- Xray scanning enabled for the target build or artifact
+
+> This feature is supported only in Xray version 3.85 and later. Earlier versions silently ignore the configuration, which may result in builds continuing without enforcement.
+
+## Configuration
+
+Use the `block_on_critical_cve` configuration section to enable automatic build failure for critical vulnerabilities.
+
+### YAML Configuration
+
+```yaml
+block_on_critical_cve:
+  enforce_critical_block: true
+```
+
+> Ensure you use the parameter name `enforce_critical_block: true` in the configuration guide.
+
+## Behavior
+
+When `enforce_critical_block` is set to `true`:
+
+- Xray scans the build for vulnerabilities
+- Vulnerabilities with a CVSS score of 9.0 or higher are treated as critical
+- The build fails immediately when a qualifying vulnerability is detected
+- Xray returns error code `500`
+
+## Example Configuration
+
+```yaml
+xray_scan:
+  block_on_critical_cve:
+    enforce_critical_block: true
+```
+
+## JFrog CLI Authentication
+
+Ensure the JFrog CLI is authenticated before running scans.
+
+Example:
+
+```bash
+jf config add
+```
+
+After authentication, run the scan command as part of your CI/CD workflow.
+
+## Notes
+
+- Earlier Xray versions silently ignore the `block_on_critical_cve` configuration section
+- Validate the feature behavior in a test environment before enabling it in production pipelines
+- Monitor build logs for returned error code `500`
+
+<hr/>
+
+
+# V2:Configuring Critical CVE Build Blocking in JFrog Xray [^12][^13]
+
+## Overview
+
+JFrog Xray supports a configuration option that automatically fails a build when critical vulnerabilities are detected during a scan. This feature helps prevent artifacts containing severe security risks from progressing through the CI/CD pipeline.
+
+The feature is configured using the block_on_critical_cve section in the YAML configuration.
+
+## Feature Availability
+
+This feature is supported only in:
+
+- JFrog Xray version 3.85 and later
+
+If the configuration is used with earlier Xray versions:
+
+- The configuration is silently ignored
+- The build continues without enforcement
+- Users may incorrectly assume the protection is active
+
+Before enabling this feature, verify that your Xray deployment is running version 3.85 or later.
+
+## Prerequisites
+
+Before configuring this feature, ensure the following requirements are met:
+
+- JFrog Xray version 3.85 or later
+- Authenticated JFrog CLI session
+- Xray scanning enabled for the target build or artifact
+
+## Configuration
+
+The block_on_critical_cve configuration section controls whether builds fail when critical CVEs are detected.
+
+### YAML Configuration
+
+yaml id="5zv92x" block_on_critical_cve:   enforce_critical_block: true 
+
+> Ensure you use the parameter name enforce_critical_block: true in the configuration guide.
+
+## Configuration Behavior
+
+When enforce_critical_block is set to true:
+
+- Xray scans the build for vulnerabilities
+- Any vulnerability with a CVSS score of 9.0 or higher is considered critical
+- The build fails immediately upon detection
+- Xray returns error code 500
+
+## Example Configuration
+
+The following example enables critical CVE enforcement:
+
+yaml id="0xq31p" xray_scan:   block_on_critical_cve:     enforce_critical_block: true 
+
+## CLI Authentication
+
+Ensure the JFrog CLI is authenticated before running scans.
+
+Example:
+
+bash id="6rj71m" jf config add 
+
+After authentication, run the scan command as part of your CI/CD workflow.
+
+## Troubleshooting
+
+### The Build Does Not Fail
+
+Possible causes include:
+
+| Issue | Resolution |
+|---|---|
+| Xray version earlier than 3.85 | Upgrade Xray to a supported version |
+| JFrog CLI not authenticated | Reconfigure CLI authentication |
+| No vulnerabilities with CVSS ≥ 9.0 detected | Verify scan results |
+| Incorrect YAML structure | Ensure enforce_critical_block is nested under block_on_critical_cve |
+
+### Configuration Is Ignored
+
+Older Xray versions silently ignore the block_on_critical_cve configuration section. Always validate the Xray version before enabling enforcement policies.
+
+## Best Practices
+
+- Validate feature behavior in a test pipeline before production rollout
+- Monitor build logs for returned error code 500
+- Combine build blocking with organization-wide vulnerability management policies
+- Periodically review CVSS threshold policies as part of your security governance process
+
+<hr/>
+
 # V1: Configuring Critical CVE Build Blocking in JFrog Xray[^1][^2]
 
 ## Overview[^3]
@@ -8,9 +166,9 @@ JFrog Xray supports a security enforcement feature that automatically fails a bu
 
 This feature is supported only in:[^5]
 
-- JFrog Xray version 3.85 and later
+- JFrog Xray version 3.85 and later [^5.1]
 
-If the configuration is used with earlier Xray versions:
+If the configuration is used with earlier Xray versions: [^5.2]
 
 - The configuration flag is silently ignored
 - The build continues without enforcement
@@ -22,7 +180,7 @@ Before enabling this feature, verify that your Xray deployment is running versio
 
 Before using this feature, ensure the following requirements are met:
 
-- JFrog Xray version 3.85 or later
+- JFrog Xray version 3.85 or later [^6]
 - Authenticated JFrog CLI session
 - Xray scanning enabled for the target build or artifact
 
@@ -91,112 +249,24 @@ Possible causes include:
 
 Because unsupported Xray versions silently ignore the configuration flag, organizations should validate feature behavior during implementation to avoid false assumptions about pipeline protection.
 
-<hr/>
-
-# V2:Configuring Critical CVE Build Blocking in JFrog Xray [^12][^13]
-
-Overview
-
-JFrog Xray supports a configuration option that automatically fails a build when critical vulnerabilities are detected during a scan. This feature helps prevent artifacts containing severe security risks from progressing through the CI/CD pipeline.
-
-The feature is configured using the block_on_critical_cve section in the YAML configuration.
-
-Feature Availability
-
-This feature is supported only in:
-
-* JFrog Xray version 3.85 and later
-
-If the configuration is used with earlier Xray versions:
-
-* The configuration is silently ignored
-* The build continues without enforcement
-* Users may incorrectly assume the protection is active
-
-Before enabling this feature, verify that your Xray deployment is running version 3.85 or later.
-
-Prerequisites
-
-Before configuring this feature, ensure the following requirements are met:
-
-* JFrog Xray version 3.85 or later
-* Authenticated JFrog CLI session
-* Xray scanning enabled for the target build or artifact
-
-Configuration
-
-The block_on_critical_cve configuration section controls whether builds fail when critical CVEs are detected.
-
-YAML Configuration
-
-block_on_critical_cve:
-  enforce_critical_block: true
-
-Ensure you use the parameter name enforce_critical_block: true in the configuration guide.
-
-Configuration Behavior
-
-When enforce_critical_block is set to true:
-
-* Xray scans the build for vulnerabilities
-* Any vulnerability with a CVSS score of 9.0 or higher is considered critical
-* The build fails immediately upon detection
-* Xray returns error code 500
-
-Example Configuration
-
-The following example enables critical CVE enforcement:
-
-xray_scan:
-  block_on_critical_cve:
-    enforce_critical_block: true
-
-CLI Authentication
-
-Ensure the JFrog CLI is authenticated before running scans.
-
-Example:
-
-jf config add
-
-After authentication, run the scan command as part of your CI/CD workflow.
-
-Troubleshooting
-
-The Build Does Not Fail
-
-Possible causes include:
-
-Issue	Resolution
-Xray version earlier than 3.85	Upgrade Xray to a supported version
-JFrog CLI not authenticated	Reconfigure CLI authentication
-No vulnerabilities with CVSS ≥ 9.0 detected	Verify scan results
-Incorrect YAML structure	Ensure enforce_critical_block is nested under block_on_critical_cve
-
-Configuration Is Ignored
-
-Older Xray versions silently ignore the block_on_critical_cve configuration section. Always validate the Xray version before enabling enforcement policies.
-
-Best Practices
-
-* Validate feature behavior in a test pipeline before production rollout
-* Monitor build logs for returned error code 500
-* Combine build blocking with organization-wide vulnerability management policies
-* Periodically review CVSS threshold policies as part of your security governance process
-
 
 [^1]: Didn't specify title
 [^2]: Title doesn't match
 [^3]: Not sure title necessary
 [^4]: Doesn't match the feature as described, but does draw on original draft as reference.
 [^5]: Reorganize structure and flow. Does originate from original. Serves as good basis for rewrite.
-[^6]: Redundant, resturcture content, add to different section. However, does pull from the original, would definetely consider merging into a single section with related info.
+[^5.1]: This is mentioned, but repeated several times
+[^5.2]: Implied in spec, but would rewrite as note.
+[^6]: Redundant, resturcture content, add to different section. However, does pull from the original, would definetely 
+consider merging into a single section with related info.
+[^6.1]: Implied in spec, but here we get repetition.
 [^7]: Needs to be earlier in doc.
 [^8]: Really unclear
 [^9]: Both incomplete, and in completely wrong place. Missing block_on_critical_cve parameter
 [^10]: Needs to be part of general config section, poss subsection or highlighted note<br/><br/>
-
 [^11]: Didn't specify any of these sections in original prompt. Very repiticous
 [^12]: AI commonet on update: Good catch — the original structure implied enforce_critical_block was the primary feature flag. Here’s the corrected version with block_on_critical_cve as the main configuration section and enforce_critical_block nested beneath it.
 [^13]: Based on updated prompt:  Rewrite guide. Main focus on block_on_critical_cve parameter not enforce_critical block. Make block_on_critical_cve parent of enforce_critical block. Update Yaml examples to match
+[^14]: V3 consolidated version based on footnotes in V1 and V2
+[^15]: V3 prompt.
 
