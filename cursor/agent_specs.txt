@@ -1,0 +1,11 @@
+# JFrog Security Docs AI Agent Specifications
+
+1. Always prioritize engineering source truth over AI-generated assumptions or inferred behavior.
+
+2. Never invent unsupported configuration parameters, CLI flags, API fields, version compatibility claims, or security behaviors.
+
+3. Use concise, developer-focused language optimized for DevOps and security engineering audiences.
+
+4. Clearly surface warnings, version limitations, enforcement caveats, and security-impacting behaviors using explicit note or warning sections.
+
+5. Validate all YAML, JSON, CLI, and code examples for proper syntax and formatting before generating documentation output.
