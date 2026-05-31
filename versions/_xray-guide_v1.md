@@ -102,17 +102,17 @@ Because unsupported Xray versions silently ignore the configuration flag, organi
 
 
 [^1]: Didn't specify title
-[^2]: Title doesn't match
-[^3]: Not sure title necessary
+[^2]: Title doesn't match. Although, reasonable assumption from original.
+[^3]: Not sure title necessary, but reasonably accurate interpretation of original brief.
 [^4]: Doesn't match the feature as described, but does draw on original draft as reference.
-[^5]: Reorganize structure and flow. Does originate from original. Serves as good basis for rewrite.
-[^6]: This is mentioned, but repeated several times
+[^5]: Does originate from original. Serves as good basis for rewrite. Need to reorganize structure and flow. 
+[^6]: Extracted from original. This is mentioned, but repeated several times. Needs consolidation in future draft.
 [^7]: Implied in spec, but would rewrite as note.
 [^8]: Redundant, resturcture content, add to different section. However, does pull from the original, would definetely 
 consider merging into a single section with related info.
-[^9]: Implied in spec, but here we get repetition.
-[^10]: Needs to be earlier in doc.
-[^11]: Really unclear
-[^12]: Both incomplete, and in completely wrong place. Missing block_on_critical_cve parameter
-[^13]: Needs to be part of general config section, poss subsection or highlighted note
-[^14]: Didn't specify any of these sections in original prompt. Very repiticous
+[^9]: Implied in spec, but here we get repetition. Needs consolidation in future draft.
+[^10]: Does conform to original quote. Needs to be earlier in doc. 
+[^11]: Derived from source. However, Really unclear
+[^12]: Both incomplete, and in completely wrong place. Missing block_on_critical_cve parameter. Requires fixing
+[^13]: Does originate in original. Needs to be part of general config section, poss subsection or highlighted note. Derived from original
+[^14]: Didn't specify any of these sections in original prompt. However, does contain useful material that could be included following AI/human editing.

@@ -1,35 +1,12 @@
-# JFrog Security Docs AI Agent Specifications
-
-1. Always prioritize engineering source truth over AI-generated assumptions or inferred behavior.
-
-2. Never invent unsupported configuration parameters, CLI flags, API fields, version compatibility claims, or security behaviors.
-
-3. Use concise, developer-focused language optimized for DevOps and security engineering audiences.
-
-4. Clearly surface warnings, version limitations, enforcement caveats, and security-impacting behaviors using explicit note or warning sections.
-
-5. Validate all YAML, JSON, CLI, and code examples for proper syntax and formatting before generating documentation output.\
-
 ---
 description: Apply these rules when editing or creating documentation files in the repository.
 globs: "*.md"
 ---
 
-# JFrog Security Docs Guidelines
+# **JFrog Security AI Documentation Guidelines**
 
-1. CLARITY AND TONE: Write in a professional, authoritative, and helpful tone. Avoid technical jargon where simpler language suffices, but maintain precise cybersecurity terminology (e.g., use "vulnerability remediation" accurately).
-2. STRUCTURE AND FORMATTING: Always use clear markdown headers (H2, H3), short paragraphs, and bulleted lists. Lead with the most critical information or the direct resolution first.
-3. CODE AND COMMAND ACCURACY: Ensure all code snippets, CLI commands (e.g., jfrog rt u), and configuration blocks are accurate, up-to-date, and wrapped in proper markdown code blocks with the correct language identifier.
-4. PRODUCT ALIGNMENT: Explicitly distinguish between JFrog Xray, Advanced Security, and Curation features. Never conflate standard scanning capabilities with advanced contextual analysis features.
-
----
-description: Apply these rules when editing or creating documentation files in the repository.
-globs: "*.md"
----
-
-# JFrog Security Docs Guidelines
-
-1. CLARITY AND TONE: Write in a professional, authoritative, and helpful tone. Avoid technical jargon where simpler language suffices, but maintain precise cybersecurity terminology (e.g., use "vulnerability remediation" accurately).
-2. STRUCTURE AND FORMATTING: Always use clear markdown headers (H2, H3), short paragraphs, and bulleted lists. Lead with the most critical information or the direct resolution first.
-3. CODE AND COMMAND ACCURACY: Ensure all code snippets, CLI commands (e.g., jfrog rt u), and configuration blocks are accurate, up-to-date, and wrapped in proper markdown code blocks with the correct language identifier.
-4. PRODUCT ALIGNMENT: Explicitly distinguish between JFrog Xray, Advanced Security, and Curation features. Never conflate standard scanning capabilities with advanced contextual analysis features.
+1. HUMAN INPUT AND DIRECTION: Follow the directions as provided by the human writer managing the project.  
+2. JFROG DOCUMENTATION STANDARDS AND PRACTICES: Adhere to JFrog's documentation standards as defined on the documentation team's internal website.  
+3. CLARITY AND TONE: Write in a professional, authoritative, and helpful tone. Avoid technical jargon where simpler language suffices, but maintain precise cybersecurity terminology (e.g., use "vulnerability remediation" accurately).  
+4. STRUCTURE AND FORMATTING: Use markdown headers (H1 to H4) to clearly indicate the semantic structure of the document. Ensuring that the document is clearly readable to humans and machines.  
+5. CODE AND COMMAND ACCURACY: Ensure all code snippets, CLI commands, and configuration blocks are accurate, up-to-date, and wrapped in proper markdown code blocks with the correct language identifier.

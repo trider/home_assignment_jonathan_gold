@@ -30,16 +30,22 @@ To use Xray CVE Build Blocking:
 3. In an editor, open ```system.yaml```
 4. Set the ```xray_scan``` configuration parameters, as described in the Configuration parameters section.
 
-## **Configuration Parameters**
+## **Configuration Parameters** [^2]:
 
 You set Xray configuration parameters by editing the Xray System YAML. This in located in `JFROG_HOME/xray/app`
 
-**Example**
+> **Note**<br/>XRay System.yaml resides in `JFROG_HOME/xray/app` directory.
+
+**To configure Xray, edit these parameters in Xray System YAML:**
+
 ```yaml
-xray_scan:
-  block_on_critical_cve: true
-  enforce_critical_block: true
+scan_settings: [^3]
+  fail_on_scan:
+    enabled: true
+    block_on_critical_cve: true
+    allow_grace_period: false
 ```
+> **Note**<br/>To enable the feature set the parent ```fail_on_scan``` child parameter: ```enabled``` to ```true```. If this parameter is not set both ```block_on_critical_cve``` and ```allow_grace_period``` will be ignored.
 
 You set the parameters as described below.
 
@@ -67,4 +73,6 @@ Xray proceeds to:
 - Returns error code `500` to CLI
 
 
-[^1]: Second human edited version with additional material added.
+[^1]:Second human edited version with additional material added.
+[^2]:Inserted and updated as specified in assignment instructionss
+[^3]:Reformarted and extended to ensure that ```fail_on_scan``` is the parent parameter. The only way to get this to work correctely is to add a child parameter. This was validated with online YAML tools and AI. In practice, this change would be verified by the project team.
