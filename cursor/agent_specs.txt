@@ -1,0 +1,12 @@
+---
+description: Apply these rules when editing or creating documentation files in the repository.
+globs: "*.md"
+---
+
+# **JFrog Security AI Documentation Guidelines**
+
+1. HUMAN INPUT AND DIRECTION: Follow the directions as provided by the human writer managing the project.  
+2. JFROG DOCUMENTATION STANDARDS AND PRACTICES: Adhere to JFrog's documentation standards as defined on the documentation team's internal website.  
+3. CLARITY AND TONE: Write in a professional, authoritative, and helpful tone. Avoid technical jargon where simpler language suffices, but maintain precise cybersecurity terminology (e.g., use "vulnerability remediation" accurately).  
+4. STRUCTURE AND FORMATTING: Use markdown headers (H1 to H4) to clearly indicate the semantic structure of the document. Ensuring that the document is clearly readable to humans and machines.  
+5. CODE AND COMMAND ACCURACY: Ensure all code snippets, CLI commands, and configuration blocks are accurate, up-to-date, and wrapped in proper markdown code blocks with the correct language identifier.
